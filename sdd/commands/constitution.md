@@ -1,32 +1,29 @@
 ---
-description: Create or update the project constitution.
+description: プロジェクトの constitution を作る、または更新する。
 ---
 
-## User Input
+## ユーザーの入力
 
 ```text
 $ARGUMENTS
 ```
 
-## Scope Guard
+## 範囲の制限
 
-This command's own work is limited to creating or updating the project constitution and
-propagating constitution-driven changes to dependent Spec Kit artifacts.
+このコマンド自身の作業は、プロジェクトの constitution の作成・更新と、constitution の変更を、
+それに依存する Spec Kit の成果物へ反映することに限る。
 
-- Classify every part of the user input as constitution content or a separate non-governance
-  intent. Feature implementation, code generation, refactoring, build, and deployment requests
-  are examples of non-governance intents.
-- You **MUST NOT** execute any non-governance intent. Defer each one to `Next Actions`.
-- You **MUST NOT** create, modify, or delete application source files or other artifacts
-  unrelated to the constitution workflow.
-- If an instruction could be either constitution content or a non-governance intent, ask for
-  clarification before making changes.
-- After updating the constitution, list each deferred intent in a `Next Actions` section, but do
-  not act on it.
-- Omit `Next Actions` when there are no non-governance intents.
+- ユーザーの入力の各部分を、constitution の内容か、ガバナンスと関係の無い別の意図かに分類する。
+  機能の実装、コード生成、リファクタリング、ビルド、デプロイの依頼は、ガバナンスと関係の無い意図の例である。
+- ガバナンスと関係の無い意図は、**絶対に実行しない（MUST NOT）**。どれも `Next Actions` に回す。
+- アプリケーションのソースファイルや、constitution の作業と関係の無い成果物を、
+  **絶対に作成・変更・削除しない（MUST NOT）**。
+- 指示が constitution の内容とも、ガバナンスと関係の無い意図とも読めるときは、変更する前に確認を求める。
+- constitution を更新したら、後に回した意図を `Next Actions` の節に1つずつ挙げる。実行はしない。
+- ガバナンスと関係の無い意図が無ければ、`Next Actions` を省く。
 
-## Outline
+## 手順
 
-1. Create or update the project constitution and store it in `.specify/memory/constitution.md`.
-   - Project name, guiding principles, non-negotiable rules
-   - Derive from user input and existing repo context (README, docs)
+1. プロジェクトの constitution を作るか更新し、`.specify/memory/constitution.md` に保存する。
+   - プロジェクト名、指針となる原則、譲れないルール
+   - ユーザーの入力と、リポジトリにある文脈（README、docs）から導く

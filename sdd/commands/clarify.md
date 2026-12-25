@@ -1,183 +1,183 @@
 ---
-description: Identify underspecified areas in the current feature spec by asking up to 5 highly targeted clarification questions and encoding answers back into the spec.
+description: 現在の feature の仕様で詰め切れていない箇所を見つけ、的を絞った確認の問いを最大5問出し、答えを仕様に書き戻す。
 ---
 
-## User Input
+## ユーザーの入力
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+ユーザーの入力が空でなければ、先に進む前に**必ず考慮する（MUST）**。
 
-## Outline
+## 手順
 
-Goal: Detect and reduce ambiguity or missing decision points in the active feature specification and record the clarifications directly in the spec file.
+目的: 対象の feature の仕様にある曖昧な点と、決まっていない点を見つけて減らし、明らかになったことを仕様のファイルに直接記録する。
 
-Execution steps:
+実行の手順:
 
-1. Read `.specify/feature.json` to get the feature directory path (`FEATURE_DIR`). The spec file (`FEATURE_SPEC`) is `<FEATURE_DIR>/spec.md`.
+1. `.specify/feature.json` を読み、feature のディレクトリのパス（`FEATURE_DIR`）を得る。仕様のファイル（`FEATURE_SPEC`）は `<FEATURE_DIR>/spec.md`。
 
-2. **IF EXISTS**: Load `.specify/memory/constitution.md` for project principles and governance constraints.
+2. **存在すれば**、プロジェクトの原則とガバナンスの制約として `.specify/memory/constitution.md` を読み込む。
 
-3. Load the current spec file. Perform a structured ambiguity & coverage scan using this taxonomy. For each category, mark status: Clear / Partial / Missing. Produce an internal coverage map used for prioritization (do not output raw map unless no questions will be asked).
+3. 現在の仕様のファイルを読み込む。次の分類を使って、曖昧さと網羅性を体系的に走査する。分類ごとに Clear / Partial / Missing の状態を付ける。優先順位付けに使う網羅性の表を内部で作る（問いを1つも出さない場合を除き、表をそのまま出力しない）。
 
-   Functional Scope & Behavior:
-   - Core user goals & success criteria
-   - Explicit out-of-scope declarations
-   - User roles / personas differentiation
+   機能の範囲と振る舞い:
+   - ユーザーの中心的な目標と成功基準
+   - 範囲外の明示
+   - ユーザーの役割・ペルソナの区別
 
-   Domain & Data Model:
-   - Entities, attributes, relationships
-   - Identity & uniqueness rules
-   - Lifecycle/state transitions
-   - Data volume / scale assumptions
+   ドメインとデータモデル:
+   - エンティティ、属性、関係
+   - 識別と一意性のルール
+   - ライフサイクル・状態遷移
+   - データの量・規模の前提
 
-   Interaction & UX Flow:
-   - Critical user journeys / sequences
-   - Error/empty/loading states
-   - Accessibility or localization notes
+   操作と UX の流れ:
+   - 重要なユーザージャーニー・手順
+   - エラー・空・読み込み中の状態
+   - アクセシビリティやローカライズの注記
 
-   Non-Functional Quality Attributes:
-   - Performance (latency, throughput targets)
-   - Scalability (horizontal/vertical, limits)
-   - Reliability & availability (uptime, recovery expectations)
-   - Observability (logging, metrics, tracing signals)
-   - Security & privacy (authN/Z, data protection, threat assumptions)
-   - Compliance / regulatory constraints (if any)
+   非機能の品質特性:
+   - 性能（レイテンシ、スループットの目標）
+   - スケーラビリティ（水平・垂直、上限）
+   - 信頼性と可用性（稼働率、復旧の期待値）
+   - 可観測性（ログ、メトリクス、トレースの信号）
+   - セキュリティとプライバシー（認証・認可、データ保護、脅威の前提）
+   - コンプライアンス・規制の制約（あれば）
 
-   Integration & External Dependencies:
-   - External services/APIs and failure modes
-   - Data import/export formats
-   - Protocol/versioning assumptions
+   連携と外部依存:
+   - 外部のサービス・API と、その失敗の仕方
+   - データの取り込み・書き出しの形式
+   - プロトコル・バージョンの前提
 
-   Edge Cases & Failure Handling:
-   - Negative scenarios
-   - Rate limiting / throttling
-   - Conflict resolution (e.g., concurrent edits)
+   エッジケースと失敗の扱い:
+   - 否定的なシナリオ
+   - レート制限・スロットリング
+   - 競合の解決（例: 同時編集）
 
-   Constraints & Tradeoffs:
-   - Technical constraints (language, storage, hosting)
-   - Explicit tradeoffs or rejected alternatives
+   制約とトレードオフ:
+   - 技術的な制約（言語、ストレージ、ホスティング）
+   - 明示されたトレードオフ、却下した代替案
 
-   Terminology & Consistency:
-   - Canonical glossary terms
-   - Avoided synonyms / deprecated terms
+   用語と一貫性:
+   - 用語集の正式な用語
+   - 避ける同義語・廃止した用語
 
-   Completion Signals:
-   - Acceptance criteria testability
-   - Measurable Definition of Done style indicators
+   完了の信号:
+   - 受け入れ基準がテストできるか
+   - 測定できる「完了の定義」型の指標
 
-   Misc / Placeholders:
-   - TODO markers / unresolved decisions
-   - Ambiguous adjectives ("robust", "intuitive") lacking quantification
+   その他・プレースホルダー:
+   - TODO の印・未解決の決定
+   - 数値の無い曖昧な形容詞（「堅牢」「直感的」）
 
-   For each category with Partial or Missing status, add a candidate question opportunity unless:
-   - Clarification would not materially change implementation or validation strategy
-   - The item is specifically about implementation method, tech-stack comparison, or task breakdown (note internally)
+   状態が Partial か Missing の分類ごとに、問いの候補を足す。ただし、次の場合は足さない:
+   - 明らかにしても、実装や検証の進め方が実質的に変わらない
+   - その項目が、実装方法、技術スタックの比較、タスク分解そのものについてのものである（内部で控えておく）
 
-4. Generate (internally) a prioritized queue of candidate clarification questions (maximum 5). Do NOT output them all at once. Apply these constraints:
-    - Maximum of 5 total questions across the whole session.
-    - Each question must be answerable with EITHER:
-       - A short multiple‑choice selection (2–5 distinct, mutually exclusive options), OR
-       - A one-word / short‑phrase answer (explicitly constrain: "Answer in <=5 words").
-    - Only include questions whose answers materially impact architecture, data modeling, task decomposition, test design, UX behavior, operational readiness, or compliance validation.
-    - Ensure category coverage balance: attempt to cover the highest impact unresolved categories first; avoid asking two low-impact questions when a single high-impact area (e.g., security posture) is unresolved.
-    - Exclude questions already answered, trivial stylistic preferences, or plan-level execution details (unless blocking correctness).
-    - Favor clarifications that reduce downstream rework risk or prevent misaligned acceptance tests.
-    - If more than 5 categories remain unresolved, select the top 5 by (Impact * Uncertainty) heuristic.
-    - Finding facts is your job, never the user's. If a candidate question can be answered from the environment (repository files, existing code, tools), look it up yourself and drop it from the queue. Ask the user only for decisions.
-    - A question whose answer depends on another question not yet answered goes later in the queue. Ask it only after that answer is in, and drop or reword it if that answer settles it.
+4. 確認の問いの候補に優先順位を付け、待ち行列を（内部で）作る（最大5問）。一度にすべてを出力しない（do NOT）。次の制約を守る:
+    - セッション全体で、問いは合計5問まで。
+    - どの問いも、次のどちらかで答えられるようにする:
+       - 短い選択式（互いに排他的な、異なる選択肢を2〜5個）、または
+       - 1語か短い句の答え（「5語以内（日本語ではおよそ15字以内）で答えてください」と明示して制限する）。
+    - 答えが、アーキテクチャ、データモデル、タスク分解、テスト設計、UX の振る舞い、運用の準備、コンプライアンスの検証のどれかを実質的に変える問いだけを入れる。
+    - 分類の偏りを避ける: 未解決の分類のうち、影響の最も大きいものから扱うようにする。影響の大きい領域（例: セキュリティの方針）が1つでも未解決なら、影響の小さい問いを2つ出すことは避ける。
+    - すでに答えの出ている問い、些細な見た目の好み、plan の段階の実行の詳細は除く。ただし、決まらないと正しさを保てないものは残す。
+    - 後の手戻りのリスクを減らす問い、受け入れテストのずれを防ぐ問いを優先する。
+    - 未解決の分類が5つを超えて残るときは、（影響 × 不確実さ）で上位5つを選ぶ。
+    - 事実を調べるのは自分の仕事で、ユーザーの仕事ではない（never）。問いの候補が環境（リポジトリのファイル、既存のコード、ツール）から答えられるなら、自分で調べて待ち行列から外す。ユーザーには、決めることだけを聞く。
+    - まだ答えの出ていない別の問いに答えが左右される問いは、待ち行列の後ろに回す。その答えが出てから聞く。その答えで決着したら、外すか言い直す。
 
-5. Sequential questioning loop (interactive):
-    - Present EXACTLY ONE question at a time.
-    - **Question writing quality (applies to every question, MC or short-answer):**
-       - Lead with `**Question:**` followed by a full interrogative that ends with `?`. The question text before the `?` must make sense on its own.
-       - NEVER use a topic label, section heading, or requirement id as the question itself. For example, `Acceptance device/runtime matrix (FR-023)` is INVALID — it is a label, not a question.
-       - After the `?`, the only permitted suffix is an optional parenthesized requirement/question id. Exact format: `**Question:** <interrogative>?` or `**Question:** <interrogative>? (FR-023)`. Never put the id before the `?`, and never use the id (alone or with a topic label) as the whole prompt.
-       - Immediately after the question line, add one plain-language "Why it matters" sentence (the stake for acceptance or shipping) before the recommendation/options.
-       - Use everyday wording; introduce jargon only if defined in the same sentence. Self-check: a reader who does not know Spec Kit must be able to answer from the Question line alone. Terse is fine; cryptic labels are not.
-    - For multiple‑choice questions:
-       - **Analyze all options** and determine the **most suitable option** based on:
-          - Best practices for the project type
-          - Common patterns in similar implementations
-          - Risk reduction (security, performance, maintainability)
-          - Alignment with any explicit project goals or constraints visible in the spec
-       - Present your **recommended option prominently** at the top with clear reasoning (1-2 sentences explaining why this is the best choice).
-       - Format as: `**Recommended:** Option [X] - <reasoning>`
-       - Then render all options as a Markdown table:
+5. 1問ずつ問うループ（対話）:
+    - 一度に出す問いは、**必ず1つだけ（EXACTLY ONE）**。
+    - **問いの文章の質（選択式・短答式のすべての問いに適用する）:**
+       - `**問い:**` で始め、「？」で終わる完全な疑問文を続ける。「？」より前の文だけで意味が通らなければならない（must）。
+       - 話題のラベル、節の見出し、要件の ID を、問いそのものとして使わない（NEVER）。たとえば `受け入れ対象の端末・ランタイムの表（FR-023）` は**無効**。これはラベルで、問いではない。
+       - 「？」の後ろに置けるのは、括弧に入れた要件・問いの ID だけ（省略可）。正確な書式: `**問い:** <疑問文>？` または `**問い:** <疑問文>？（FR-023）`。ID を「？」の前に置かない（never）。ID を（単独でも、話題のラベルと一緒でも）問いの全文にしない（never）。
+       - 問いの行の直後、推奨や選択肢の前に、「なぜ重要か」を平易な1文で足す（受け入れや出荷に何が懸かっているか）。
+       - 日常の言葉を使う。専門用語は、同じ文の中で定義するときだけ使う。自己点検: Spec Kit を知らない読み手が、問いの行だけで答えられなければならない（must）。簡潔なのはよいが、意味の取れないラベルはいけない。
+    - 選択式の問い:
+       - **すべての選択肢を分析し**、次をもとに**最も適した選択肢**を決める:
+          - そのプロジェクトの種類でのベストプラクティス
+          - 似た実装でよく使われるパターン
+          - リスクの低減（セキュリティ、性能、保守性）
+          - 仕様から読み取れる、明示されたプロジェクトの目標や制約との整合
+       - **推奨する選択肢を、先頭に目立つように**示し、理由を明確に書く（なぜ最善かを1〜2文）。
+       - 書式: `**推奨:** 選択肢 [X] - <理由>`
+       - 続けて、すべての選択肢を Markdown の表で示す:
 
-       | Option | Description |
-       |--------|-------------|
-       | A | <Option A description> |
-       | B | <Option B description> |
-       | C | <Option C description> (add D/E as needed up to 5) |
-       | Short | Provide a different short answer (<=5 words) (Include only if free-form alternative is appropriate) |
+       | 選択肢 | 説明 |
+       |--------|------|
+       | A | <選択肢 A の説明> |
+       | B | <選択肢 B の説明> |
+       | C | <選択肢 C の説明>（必要なら D・E を足す。最大5つ） |
+       | 短答 | 別の短い答えを書く（5語以内、日本語ではおよそ15字以内）（自由記述が適切なときだけ入れる） |
 
-       - After the table, add: `You can reply with the option letter (e.g., "A"), accept the recommendation by saying "yes" or "recommended", or provide your own short answer.`
-    - For short‑answer style (no meaningful discrete options):
-       - Provide your **suggested answer** based on best practices and context.
-       - Format as: `**Suggested:** <your proposed answer> - <brief reasoning>`
-       - Then output: `Format: Short answer (<=5 words). You can accept the suggestion by saying "yes" or "suggested", or provide your own answer.`
-    - After the user answers:
-       - If the user replies with "yes", "recommended", or "suggested", use your previously stated recommendation/suggestion as the answer.
-       - Otherwise, validate the answer maps to one option or fits the <=5 word constraint.
-       - If ambiguous, ask for a quick disambiguation (count still belongs to same question; do not advance).
-       - Once satisfactory, record it in working memory (do not yet write to disk) and move to the next queued question.
-    - Stop asking further questions when:
-       - All critical ambiguities resolved early (remaining queued items become unnecessary), OR
-       - User signals completion ("done", "good", "no more"), OR
-       - You reach 5 asked questions.
-    - Never reveal future queued questions in advance.
-    - If no valid questions exist at start, immediately report no critical ambiguities.
+       - 表の後に次を足す: `選択肢の文字（例: 「A」）で答えるか、「はい」か「推奨」で推奨案を受け入れるか、自分の短い答えを書いてください。`
+    - 短答式の問い（意味のある個別の選択肢が無いとき）:
+       - ベストプラクティスと文脈をもとに、**提案する答え**を示す。
+       - 書式: `**提案:** <提案する答え> - <短い理由>`
+       - 続けて次を出力する: `形式: 短い答え（5語以内、日本語ではおよそ15字以内）。「はい」か「提案」で提案を受け入れるか、自分の答えを書いてください。`
+    - ユーザーが答えた後:
+       - 「はい」「推奨」「提案」（`yes`、`recommended`、`suggested`）と返ってきたら、直前に示した推奨・提案を答えとして使う。
+       - それ以外は、答えが選択肢の1つに対応するか、5語以内（日本語ではおよそ15字以内）の制約に収まるかを確かめる。
+       - 曖昧なら、手短に確認する（同じ問いの続きとして数え、次に進まない）。
+       - 十分な答えになったら、作業記憶に記録し（まだディスクに書かない）、待ち行列の次の問いに進む。
+    - 次のどれかになったら、問うのをやめる:
+       - 重大な曖昧さがすべて早めに解決した（待ち行列の残りが不要になった）
+       - ユーザーが終わりを告げた（「終わり」「もう十分」「もういい」、"done"、"good"、"no more"）
+       - 5問を出した
+    - 待ち行列に残っている問いを、前もって明かさない（never）。
+    - 始めた時点で有効な問いが無ければ、重大な曖昧さは無いとすぐに報告する。
 
-6. Integration after EACH accepted answer (incremental update approach):
-    - Maintain in-memory representation of the spec (loaded once at start) plus the raw file contents.
-    - For the first integrated answer in this session:
-       - Ensure a `## Clarifications` section exists (create it just after the highest-level contextual/overview section per the spec template if missing).
-       - Under it, create (if not present) a `### Session YYYY-MM-DD` subheading for today.
-    - Append a bullet line immediately after acceptance: `- Q: <question> → A: <final answer>`.
-    - Then immediately apply the clarification to the most appropriate section(s):
-       - Functional ambiguity → Update or add a bullet in Functional Requirements.
-       - User interaction / actor distinction → Update User Stories or Actors subsection (if present) with clarified role, constraint, or scenario.
-       - Data shape / entities → Update Data Model (add fields, types, relationships) preserving ordering; note added constraints succinctly.
-       - Non-functional constraint → Add/modify measurable criteria in Success Criteria > Measurable Outcomes (convert vague adjective to metric or explicit target).
-       - Edge case / negative flow → Add a new bullet under Edge Cases / Error Handling (or create such subsection if template provides placeholder for it).
-       - Terminology conflict → Normalize term across spec; retain original only if necessary by adding `(formerly referred to as "X")` once.
-    - If the clarification invalidates an earlier ambiguous statement, replace that statement instead of duplicating; leave no obsolete contradictory text.
-    - Save the spec file AFTER each integration to minimize risk of context loss (atomic overwrite).
-    - Preserve formatting: do not reorder unrelated sections; keep heading hierarchy intact.
-    - Keep each inserted clarification minimal and testable (avoid narrative drift).
+6. 受け入れた答えを、**1つごとに**統合する（少しずつ更新する方式）:
+    - 仕様のメモリ上の表現（最初に1回だけ読み込む）と、ファイルの元の内容を保持する。
+    - このセッションで最初の答えを統合するとき:
+       - `## Clarifications` の節があることを確かめる（無ければ、仕様のテンプレートに沿って、最上位の文脈・概要の節の直後に作る）。
+       - その下に、今日の日付の `### Session YYYY-MM-DD` の小見出しを作る（無ければ）。
+    - 答えを受け入れたらすぐに、箇条書きを1行足す: `- Q: <問い> → A: <最終の答え>`
+    - 続けてすぐに、明らかになったことを最も適した節に反映する:
+       - 機能の曖昧さ → 機能要件（Functional Requirements）の箇条書きを更新するか足す。
+       - ユーザーの操作・アクターの区別 → ユーザーストーリー（User Stories）かアクター（Actors）の小節（あれば）を、明らかになった役割、制約、シナリオで更新する。
+       - データの形・エンティティ → データモデル（Data Model）を更新する（フィールド、型、関係を足す）。順序は保ち、足した制約を簡潔に書く。
+       - 非機能の制約 → 成功基準（Success Criteria）の「測定できる成果」（Measurable Outcomes）に、測定できる基準を足すか直す（曖昧な形容詞を、指標か明示した目標に変える）。
+       - エッジケース・否定的な流れ → エッジケース・エラー処理（Edge Cases / Error Handling）に箇条書きを足す（テンプレートに場所があれば、その小節を作る）。
+       - 用語の衝突 → 仕様全体で用語をそろえる。元の用語は、必要なときだけ `（以前は「X」と呼んでいた）` を1回足して残す。
+    - 明らかになったことが前の曖昧な記述を無効にするなら、重ねて書かずに置き換える。古い、矛盾する文章を残さない。
+    - 統合するたびに仕様のファイルを保存し（AFTER each）、文脈を失うリスクを減らす（アトミックな上書き）。
+    - 書式を保つ: 関係の無い節を並べ替えない。見出しの階層を崩さない。
+    - 書き込む内容は、最小限でテストできるものにする（物語のように広げない）。
 
-7. Validation (performed after EACH write plus final pass):
-   - Clarifications session contains exactly one bullet per accepted answer (no duplicates).
-   - Total asked (accepted) questions ≤ 5.
-   - Updated sections contain no lingering vague placeholders the new answer was meant to resolve.
-   - No contradictory earlier statement remains (scan for now-invalid alternative choices removed).
-   - Markdown structure valid; only allowed new headings: `## Clarifications`, `### Session YYYY-MM-DD`.
-   - Terminology consistency: same canonical term used across all updated sections.
+7. 検証（書き込みの**たびに**行い、最後にもう一度行う）:
+   - Clarifications のセッションに、受け入れた答え1つにつき箇条書きがちょうど1つある（重複が無い）。
+   - 出した（受け入れた）問いの合計が5問以下。
+   - 更新した節に、新しい答えで解決するはずだった曖昧なプレースホルダーが残っていない。
+   - 矛盾する前の記述が残っていない（無効になった代替の選択が消えていることを走査して確かめる）。
+   - Markdown の構造が正しい。新しく足してよい見出しは `## Clarifications` と `### Session YYYY-MM-DD` だけ。
+   - 用語の一貫性: 更新したすべての節で、同じ正式な用語を使っている。
 
-8. Write the updated spec back to `FEATURE_SPEC`.
+8. 更新した仕様を `FEATURE_SPEC` に書き戻す。
 
-Behavior rules:
+振る舞いのルール:
 
-- If no meaningful ambiguities found (or all potential questions would be low-impact), respond: "No critical ambiguities detected worth formal clarification." and suggest proceeding.
-- If `.specify/feature.json` or the spec file is missing, stop and report it (do not create a new spec here).
-- Never exceed 5 total asked questions (clarification retries for a single question do not count as new questions).
-- Avoid speculative tech stack questions unless the absence blocks functional clarity.
-- Respect user early termination signals ("stop", "done", "proceed").
-- If no questions asked due to full coverage, output a compact coverage summary (all categories Clear) then suggest advancing.
-- If quota reached with unresolved high-impact categories remaining, explicitly flag them under Deferred with rationale, stop clarifying, propose in one line which tool to use next, and wait for the user's reply.
+- 意味のある曖昧さが見つからなければ（または、問いの候補がどれも影響の小さいものなら）、「正式に確認するほどの重大な曖昧さは見つかりませんでした。」と答え、先に進むことを提案する。
+- `.specify/feature.json` か仕様のファイルが無ければ、止めて報告する（ここで新しい仕様を作らない）。
+- 問いは合計5問を絶対に超えない（Never）（1つの問いの確認のやり直しは、新しい問いとして数えない）。
+- 技術スタックについての推測の問いは避ける。それが無いと機能が明確にならない場合を除く。
+- ユーザーが早めに終える合図（「止めて」「終わり」「進めて」、"stop"、"done"、"proceed"）を尊重する。
+- すべて網羅されていて問いを出さなかったら、網羅性の短い要約（全分類が Clear）を出力し、次に進むことを提案する。
+- 影響の大きい分類が未解決のまま上限に達したら、それらを理由とともに Deferred として明示し、確認をやめ、次に使う道具を1行で提案し、ユーザーの返事を待つ。
 
-## Completion Report
+## 完了の報告
 
-Report completion (after questioning loop ends or early termination):
-- Number of questions asked & answered.
-- Path to updated spec.
-- Sections touched (list names).
-- Coverage summary table listing each taxonomy category with Status: Resolved (was Partial/Missing and addressed), Deferred (exceeds question quota, or remaining item is specifically implementation method, tech-stack comparison, or task breakdown), Clear (already sufficient), Outstanding (still Partial/Missing but low impact).
+完了を報告する（問いのループが終わった後、または早めに終えた後）:
+- 出した問いと、答えの出た問いの数。
+- 更新した仕様のパス。
+- 変更した節（名前を挙げる）。
+- 網羅性の要約の表。分類ごとに状態を示す: Resolved（Partial・Missing だったが扱った）、Deferred（問いの上限を超えた、または残りの項目が実装方法、技術スタックの比較、タスク分解そのものについてのもの）、Clear（もともと十分）、Outstanding（まだ Partial・Missing だが影響が小さい）。
 
-## Done When
+## 完了の条件
 
-- [ ] Spec ambiguities identified and clarifications integrated into spec file
-- [ ] Completion reported to user with questions answered, sections touched, and coverage summary
+- [ ] 仕様の曖昧さを見つけ、明らかになったことを仕様のファイルに統合した
+- [ ] 答えの出た問い、変更した節、網羅性の要約を添えて、完了をユーザーに報告した

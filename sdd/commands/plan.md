@@ -1,19 +1,19 @@
 ---
-description: Create a plan and store it in plan.md.
+description: 計画を作り、plan.md に保存する。
 ---
 
-## User Input
+## ユーザーの入力
 
 ```text
 $ARGUMENTS
 ```
 
-## Outline
+## 手順
 
-1. Read `.specify/feature.json` to get the feature directory path.
+1. `.specify/feature.json` を読み、feature のディレクトリのパスを得る。
 
-2. **Load context**: `.specify/memory/constitution.md` and `<feature_directory>/spec.md`.
+2. **文脈を読み込む**: `.specify/memory/constitution.md` と `<feature_directory>/spec.md`。
 
-3. Create an implementation plan and store it in `<feature_directory>/plan.md`.
-   - Technical context: tech stack, dependencies, project structure
-   - Design decisions, architecture, file structure
+3. 実装計画を作り、`<feature_directory>/plan.md` に保存する。
+   - 技術的な前提: 技術スタック、依存、プロジェクトの構成
+   - 設計の決定、アーキテクチャ、ファイル構成

@@ -1,19 +1,19 @@
 ---
-description: Create the tasks needed for implementation and store them in tasks.md.
+description: 実装に必要なタスクを作り、tasks.md に保存する。
 ---
 
-## User Input
+## ユーザーの入力
 
 ```text
 $ARGUMENTS
 ```
 
-## Outline
+## 手順
 
-1. Read `.specify/feature.json` to get the feature directory path.
+1. `.specify/feature.json` を読み、feature のディレクトリのパスを得る。
 
-2. **Load context**: `.specify/memory/constitution.md` and `<feature_directory>/spec.md` and `<feature_directory>/plan.md`.
+2. **文脈を読み込む**: `.specify/memory/constitution.md`、`<feature_directory>/spec.md`、`<feature_directory>/plan.md`。
 
-3. Create dependency-ordered implementation tasks and store them in `<feature_directory>/tasks.md`.
-   - Every task uses checklist format: `- [ ] [TaskID] Description with file path`
-   - Organized by phase: setup, foundational, user stories in priority order, polish
+3. 依存の順に並べた実装タスクを作り、`<feature_directory>/tasks.md` に保存する。
+   - すべてのタスクをチェックリストの形式で書く: `- [ ] [TaskID] ファイルパスを含む説明`
+   - 段階ごとにまとめる: 準備、土台、ユーザーストーリー（優先度順）、仕上げ
