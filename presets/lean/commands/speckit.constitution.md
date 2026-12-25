@@ -21,9 +21,8 @@ propagating constitution-driven changes to dependent Spec Kit artifacts.
   unrelated to the constitution workflow.
 - If an instruction could be either constitution content or a non-governance intent, ask for
   clarification before making changes.
-- After updating the constitution, list each deferred intent in a `Next Actions` section with an
-  appropriate follow-up Spec Kit command, such as `__SPECKIT_COMMAND_SPECIFY__`, but do not
-  invoke it.
+- After updating the constitution, list each deferred intent in a `Next Actions` section, but do
+  not act on it.
 - Omit `Next Actions` when there are no non-governance intents.
 
 ## Outline

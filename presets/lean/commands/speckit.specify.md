@@ -21,3 +21,9 @@ $ARGUMENTS
    - Overview, functional requirements, user scenarios, success criteria
    - Every requirement must be testable
    - Make informed defaults for unspecified details
+   - Only mark with [NEEDS CLARIFICATION: specific question] if:
+     - The choice significantly impacts feature scope or user experience
+     - Multiple reasonable interpretations exist with different implications
+     - No reasonable default exists
+   - **LIMIT: Maximum 3 [NEEDS CLARIFICATION] markers total**
+   - Prioritize clarifications by impact: scope > security/privacy > user experience > technical details
